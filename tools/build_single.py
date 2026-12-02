@@ -5,11 +5,12 @@ so it works in Russia without VPN.
 
   python3 tools/build_single.py                 -> dist/money-tenses-test.html  (site in the repo root)
   python3 tools/build_single.py wish            -> dist/wish-if-only.html
+  python3 tools/build_single.py wish2           -> dist/wish-practice.html
 """
 import base64, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITES = {".": "money-tenses-test.html", "wish": "wish-if-only.html"}
+SITES = {".": "money-tenses-test.html", "wish": "wish-if-only.html", "wish2": "wish-practice.html"}
 
 def build(site):
     base = os.path.normpath(os.path.join(ROOT, site))

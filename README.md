@@ -6,11 +6,13 @@
 |---|---|---|
 | Money & Tenses Test — проверочная работа, 3 варианта (B1, B1, B1+) | `/` | `dist/money-tenses-test.html` |
 | Wishes & Regrets — урок I wish / If only, B1–B2, 90 минут | `wish/` | `dist/wish-if-only.html` |
+| Wishes & Regrets · Practice — практика той же грамматики и лексики, B1–B2, 90 минут | `wish2/` | `dist/wish-practice.html` |
 
 ## Сборка файла для отправки
 ```
 python3 tools/build_single.py        # проверочная работа
 python3 tools/build_single.py wish   # урок I wish / If only
+python3 tools/build_single.py wish2  # практика I wish / If only
 ```
 Файл из `dist/` открывается в любом браузере без интернета, его можно переслать в Telegram или WhatsApp.
 
@@ -19,3 +21,11 @@ python3 tools/build_single.py wish   # урок I wish / If only
 - «Режим учителя» показывает ключи, цели этапов, CCQ и подсказки.
 - 14 упражнений с автопроверкой (100 пунктов), карточки с лексикой и озвучкой, аудирование через голосовой движок браузера, рулетка тем для говорения, ролевые карточки, письмо с живой проверкой.
 - Перед коммитом: Playwright-тест (все ключи дают 100%) и проверка доступности axe-core (WCAG 2 AA).
+
+## Фото для урока Practice
+Список нужных фото — `wish2/photos.json` (11 штук). Когда сеть разрешит Unsplash:
+```
+python3 tools/fetch_photos.py wish2
+python3 tools/build_single.py wish2
+```
+Пока фото нет, каждая карточка показывает описание сцены словами, задание работает и так.

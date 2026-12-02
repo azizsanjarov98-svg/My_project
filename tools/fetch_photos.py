@@ -5,13 +5,17 @@ Source: Unsplash, free photos only (Unsplash License: free to use, no permission
 Photos are stored in the repo so the site never loads anything from a foreign server
 (needed for students in Russia without VPN).
 
-Usage:  python3 tools/fetch_photos.py            # only missing photos
-        python3 tools/fetch_photos.py v1-bike 2  # take the 3rd search result for one photo
+Usage:  python3 tools/fetch_photos.py                    # root site: tools/photos.json -> img/
+        python3 tools/fetch_photos.py wish2              # site folder: wish2/photos.json -> wish2/img/
+        python3 tools/fetch_photos.py wish2 rain 2       # take the 3rd search result for one photo
 """
 import json, os, sys, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG = os.path.join(ROOT, "img")
+ARGS = sys.argv[1:]
+SITE = ARGS.pop(0) if ARGS and os.path.isfile(os.path.join(ROOT, ARGS[0], "photos.json")) else None
+IMG = os.path.join(ROOT, SITE, "img") if SITE else os.path.join(ROOT, "img")
+LIST = os.path.join(ROOT, SITE, "photos.json") if SITE else os.path.join(ROOT, "tools", "photos.json")
 CREDITS = os.path.join(IMG, "credits.json")
 UA = {"User-Agent": "Mozilla/5.0 (photo fetcher for an English test site)"}
 
@@ -26,9 +30,9 @@ def search(query):
 
 def main():
     os.makedirs(IMG, exist_ok=True)
-    wanted = json.load(open(os.path.join(ROOT, "tools", "photos.json")))
+    wanted = json.load(open(LIST))
     credits = json.load(open(CREDITS)) if os.path.exists(CREDITS) else {}
-    only, pick = (sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 0) if len(sys.argv) > 1 else (None, 0)
+    only, pick = (ARGS[0], int(ARGS[1]) if len(ARGS) > 1 else 0) if ARGS else (None, 0)
     for name, query in wanted.items():
         path = os.path.join(IMG, name + ".jpg")
         if only and name != only:
