@@ -66,11 +66,40 @@ def card(shot, start, header, tmp):
     return p
 
 
+def overlay(shot, tmp):
+    """Прозрачный слой поверх реальных кадров: место, текст на экране, что добавит AI."""
+    n, src, place, what, onscreen, _, dur = shot
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    tf = f("Bold", 34)
+    tag = "РЕАЛЬНЫЕ КАДРЫ"
+    tw = d.textlength(tag, font=tf)
+    d.rounded_rectangle((60, 120, 60 + tw + 40, 180), radius=16, fill=BLUE + (235,))
+    d.text((80, 128), tag, font=tf, fill="white")
+    d.text((60, 200), place, font=f("SemiBold", 44), fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0, 200))
+    if onscreen:
+        y = 760
+        for line in wrap(d, onscreen, f("Bold", 92), W - 160):
+            bw = d.textlength(line, font=f("Bold", 92))
+            if line:
+                d.rounded_rectangle(((W - bw) / 2 - 30, y - 10, (W + bw) / 2 + 30, y + 112), radius=22, fill=(255, 255, 255, 240))
+                d.text(((W - bw) / 2, y), line, font=f("Bold", 92), fill=(20, 20, 20, 255))
+            y += 132
+    lines = wrap(d, "AI-вставка: " + what, f("Medium", 38), W - 200)
+    y0 = H - 380 - 52 * len(lines)
+    d.rounded_rectangle((60, y0 - 24, W - 60, y0 + 52 * len(lines) + 16), radius=20, fill=(0, 0, 0, 150))
+    for i, line in enumerate(lines):
+        d.text((90, y0 + 52 * i), line, font=f("Medium", 38), fill=SAND + (255,))
+    p = tmp / f"ov_{n:02d}.png"
+    img.save(p)
+    return p
+
+
 def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def build(root, header, LINES, SHOTS, name):
+def build(root, header, LINES, SHOTS, name, clips=None):
     root = Path(root)
     AUD = root / "audio"
     TMP = root / "build"
@@ -83,20 +112,33 @@ def build(root, header, LINES, SHOTS, name):
             af += f",atempo={tempo}"
         run(["ffmpeg", "-y", "-i", str(AUD / fn), "-af", af + ",aresample=48000", "-ac", "1", str(TMP / f"{key}.wav")])
 
-    # 2. Карточки и таймлайн
+    # 2. Кадры: реальные клипы с подписью или карточка-заглушка
+    clips = clips or {}
     t, segs, cues = 0.0, [], []
     for shot in SHOTS:
-        p = card(shot, t, header, TMP)
-        segs.append((p, shot[6]))
+        n, dur = shot[0], shot[6]
+        seg = TMP / f"seg_{n:02d}.mp4"
+        if n in clips:
+            files = [root / "clips" / f"{c}.mp4" for c in clips[n]]
+            ov = overlay(shot, TMP)
+            ins = sum((["-i", str(x)] for x in files), [])
+            k = len(files)
+            fc = "".join(f"[{i}:v]" for i in range(k)) + f"concat=n={k}:v=1:a=0[v];[v][{k}:v]overlay=0:0,fps=30,format=yuv420p[o]"
+            run(["ffmpeg", "-y", *ins, "-i", str(ov), "-filter_complex", fc, "-map", "[o]", "-t", f"{dur}",
+                 "-c:v", "libx264", "-crf", "20", "-r", "30", str(seg)])
+        else:
+            p = card(shot, t, header, TMP)
+            run(["ffmpeg", "-y", "-loop", "1", "-t", f"{dur}", "-i", str(p), "-vf", "fps=30,format=yuv420p",
+                 "-c:v", "libx264", "-crf", "20", "-r", "30", str(seg)])
+        segs.append(seg)
         for key, off in shot[5]:
             cues.append((key, t + off))
-        t += shot[6]
+        t += dur
     total = t
 
-    concat = TMP / "cards.txt"
-    concat.write_text("".join(f"file '{p}'\nduration {d}\n" for p, d in segs) + f"file '{segs[-1][0]}'\n")
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-vf", "fps=30,format=yuv420p",
-         "-c:v", "libx264", "-crf", "20", "-t", f"{total}", str(TMP / "video.mp4")])
+    concat = TMP / "segs.txt"
+    concat.write_text("".join(f"file '{p}'\n" for p in segs))
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(TMP / "video.mp4")])
 
     # 3. Сведение озвучки по таймкодам + громкость -16 LUFS
     inputs, filt = [], []
