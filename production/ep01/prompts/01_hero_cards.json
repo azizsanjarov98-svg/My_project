@@ -1,0 +1,46 @@
+{
+  "grandma_card": {
+    "task": "photoreal character reference sheet for a recurring series hero",
+    "subject": "Valentina Petrovna, 70-year-old Russian grandmother from Saratov, short and plump, kind smiling eyes with deep laugh lines, round soft face, light natural age spots, no scars, no moles on the face",
+    "wardrobe_lock": {
+      "hair": "short grey-white curly permed hair, visible at the forehead and temples under the headscarf, NOT dyed, NOT blonde, NOT brown",
+      "headscarf": "square cotton headscarf, deep blue background with large red roses and small green leaves, tied under the chin",
+      "top": "beige knitted cardigan with wooden buttons over a white blouse",
+      "skirt": "long dark-brown pleated skirt below the knee",
+      "shoes": "white comfortable sneakers with velcro straps",
+      "bag": "large black leather shoulder bag worn across the body, strap on her LEFT shoulder (frame right in the front view)",
+      "jewelry": "thin gold wedding ring on the ring finger of her RIGHT hand, small gold stud earrings",
+      "no_glasses": "no glasses"
+    },
+    "expression": "warm, slightly sly half-smile, confident",
+    "layout": "16:9 reference sheet, three views side by side on one neutral grey seamless background: front close-up portrait, three-quarter waist-up, full body profile",
+    "lighting": "soft daylight from a large window on the left, gentle natural shadows",
+    "camera": "Sony FX6, 55mm, natural color, no grading",
+    "realism": "documentary hyperrealism, natural skin texture, visible pores, real wrinkles, slight skin imperfections, no retouching, real fabric texture and wrinkles",
+    "negative": "cartoon, caricature, plastic skin, waxy skin, beauty retouch, glamour, perfect symmetry, gold teeth, missing teeth, glasses, text, watermark, logo, extra fingers, deformed hands, different headscarf colors between views"
+  },
+  "camel_card": {
+    "task": "photoreal reference sheet for a recurring animal character",
+    "subject": "Gosha, an adult dromedary camel with ONE hump, light sandy-beige short coat, slightly darker muzzle, long eyelashes, heavy-lidded tired deadpan eyes, calm dignified posture",
+    "wardrobe_lock": {
+      "saddle_blanket": "deep red woven blanket with short red tassels along the edges, folded over the hump",
+      "bell": "one small round brass bell on a plain brown leather strap around the neck",
+      "halter": "simple brown leather halter, no colored ropes"
+    },
+    "expression": "unimpressed, tired, deadpan — the face of someone who has seen every tourist",
+    "layout": "16:9 reference sheet, three views side by side on one neutral grey seamless background: head close-up facing camera, three-quarter full body, full body side profile",
+    "lighting": "soft daylight, gentle natural shadows",
+    "camera": "Sony FX6, 55mm, natural color, no grading",
+    "realism": "documentary wildlife photo, real fur texture, dust in the coat, natural anatomy, wet eyes",
+    "negative": "cartoon, anthropomorphic, human teeth, smiling camel, two humps, extra legs, deformed anatomy, text, watermark, logo, different blanket colors between views"
+  },
+  "continuity_states_ep01": {
+    "shot1_desert_camel": "grandma sits on Gosha, headscarf on, bag across body, sunset behind; camel head turns to camera",
+    "shot2_kitchen": "grandma WITHOUT headscarf (home), hair visible, apron over the cardigan, hands in dough with flour",
+    "shot3_airport": "headscarf on, cardigan, sneakers, huge checked bag tied with rope + 3-litre jar of pickles",
+    "shot4_taxi": "back seat, frame right; holds a blue AzizDubaiGuide card; left-hand-drive car, driver frame left",
+    "shot6_jeep": "back seat, holds headscarf knot with RIGHT hand, laughing",
+    "shot7_camel_pirozhok": "standing next to Gosha, feeds a pirozhok from a plastic bag taken out of the black bag",
+    "shot8_campfire": "sitting on a cushion by the fire, phone held up in RIGHT hand, video call"
+  }
+}
