@@ -162,7 +162,7 @@ class Fr:
         for u in(u0,u1): s.b.add(mat,[s.m(u,[z0,z0,z1,z1],[d0,d1,d1,d0])],[[(d0,z0),(d1,z0),(d1,z1),(d0,z1)]])
     def band(s,mat,p,q=None,d0=-.1,d1=0,w=.3,legs=None,uvrep=None,op=None):
         """архивольт: лента между профилями p и q (или шириной w); legs – опустить до z"""
-        if op is not None: p=op.p; q=op.off(w)
+        if op is not None: p=op.off(.04) if mat=='zigzag' else op.p; q=op.off(w)   # зигзаг не должен совпадать с гранью канта
         elif q is None or q is p or np.allclose(p,q):
             g=np.gradient(p,axis=0); g/=np.linalg.norm(g,axis=1)[:,None]+1e-9; q=p+np.stack([-g[:,1],g[:,0]],1)*w
         if legs is not None: p=np.vstack([[p[0,0],legs],p,[p[-1,0],legs]]); q=np.vstack([[q[0,0],legs],q,[q[-1,0],legs]])

@@ -28,6 +28,8 @@ def side(b,fr):
     for o in sm:
         fr.wall('gird_gold',o.u-6.0,o.u+6.0,11.6,20.2,[Op(o.u,11.2,11.6,11.6,7.4,'pointed',.01,None)],-.08); fr.frame('gold',o.u-6.25,o.u+6.25,11.3,20.5,.26,.26,bottom=False)
         fr.band('zigzag',None,op=o,w=1.35,d0=-.22); fr.band('gold',None,op=o,w=.2,d0=-.34); q=Op(o.u,8.4+2.7,0,11.6,5.6+1.5,'pointed'); fr.band('gold',q.p,None,-.34,0,w=.2)
+        for s in(-1,1):   # импосты под концами архивольтов
+            u0,u1=sorted((o.u+s*4.2,o.u+s*6.3)); fr.box('marble_beige',u0,u1,11.2,11.58,-.44,0); fr.box('gold',u0,u1,11.58,11.68,-.52,0); fr.box('gold',u0,u1,11.1,11.2,-.32,0)
         for z0,z1 in((21.2,23.1),): fr.panel('arab_cream','gold',o.u-6.1,o.u+6.1,z0,z1,.14,.1,0,1.9)
     # цоколи
     for s in(-1,1):
