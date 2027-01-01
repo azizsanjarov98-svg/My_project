@@ -12,7 +12,7 @@ def noise(n, beta=1.8, seed=0, ax=1.0, ay=1.0):
     k=np.hypot(np.fft.fftfreq(n)[:,None]*ay,np.fft.fftfreq(n)[None]*ax); k[0,0]=1
     a=np.real(np.fft.ifft2(f/k**beta)); a-=a.mean(); return a/a.std()
 def save(out,name,col,h=None,metal=None):
-    Image.fromarray((np.clip(col,0,1)*255).astype('uint8')).save(f'{out}/{name}_c.jpg',quality=92)
+    Image.fromarray((np.clip(col,0,1)*255).astype('uint8')).save(f'{out}/{name}_c.jpg',quality=92,subsampling=0)
     if h is not None: Image.fromarray((np.clip(h,0,1)*255).astype('uint8')).save(f'{out}/{name}_h.jpg',quality=92)
     if metal is not None: Image.fromarray((np.clip(metal,0,1)*255).astype('uint8')).save(f'{out}/{name}_m.jpg',quality=90)
 def smooth(e0,e1,x): t=np.clip((x-e0)/(e1-e0),0,1); return t*t*(3-2*t)

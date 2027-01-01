@@ -87,12 +87,17 @@ def t_plaza():
     ln+=star(16,6,R)+star(16,3,R*.55)+[((0,-75),(0,-R)),((0,R),(0,75)),((-75,0),(-R,0)),((R,0),(75,0))]
     D=linesD(n,ln,[(0,0,R),(0,0,R*.55),(0,0,5)],ext); w=.75
     c,lab=fill(D,w,['#d9c7a6','#cbb797','#b9a68a','#e2d3b6'],lambda a,x,y:0 if a>9e4 else (1 if a>2.5e4 else (3 if a>8e3 else 2)),jit=.03)
-    st=D<=w; c[st]=hexc('#b7ada0'); dk=(D>w)&(D<w+.42); c[dk]=hexc('#4a4541')
+    inlay(c,D,n,ext,[(w*.5,w+.42,'#4a4541'),(None,w,'#b7ada0')])
     q=12; yy,xx=np.mgrid[0:n,0:n]; t=np.random.default_rng(4).normal(0,.035,(n//q,n//q))[yy//q,xx//q]; c*=(1+t)[...,None]
     c*=(1-.10*((xx%q==0)|(yy%q==0)))[...,None]; c*=vein(n,15,.10); save(OUT,'plaza',c,None)
+def inlay(c,D,n,ext,bands):
+    """сглаженные полосы инкрустации: (от, до, цвет), границы мягче пикселя"""
+    px=2*ext/n; d=ndi.gaussian_filter(D,1.8)
+    for a,b,col in bands:
+        m=np.clip((b-d)/px+.5,0,1)*(1 if a is None else np.clip((d-a)/px+.5,0,1)); c*=(1-m)[...,None]; c+=m[...,None]*hexc(col)
 def medal(name,n,ext,ln,ci,w,pal,key,strap,edge,ew,seed):
-    D=linesD(n,ln,ci,ext); c,lab=fill(D,w,pal,key); st=D<=w; c[st]=hexc(strap); e=(D>w)&(D<w+ew); c[e]=hexc(edge)
-    i=(D>w+ew*3)&(D<w+ew*3.8); c[i]=hexc('#c9a46a'); c*=vein(n,seed,.08); save(OUT,name,c,None)
+    D=linesD(n,ln,ci,ext); c,lab=fill(D,w,pal,key)
+    inlay(c,D,n,ext,[(w+ew*3,w+ew*3.8,'#c9a46a'),(w*.5,w+ew,edge),(None,w,strap)]); c*=vein(n,seed,.08); save(OUT,name,c,None)
 def t_floorGH():
     n=6144; ext=30; ln=[];R=18.5
     ln+=star(24,9,R-1)+star(24,7,R-1)+star(12,4,8)+star(12,5,8)
