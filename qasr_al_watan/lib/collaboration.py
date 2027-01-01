@@ -36,7 +36,7 @@ def vault(b):
         b.grid('gird_blue',P[:,1:-1],np.stack([np.broadcast_to(L,r.shape),R-r],-1)[:,1:-1],True)
         # свод
         rc=5.2; q=np.linspace(0,1,26)[:,None]; r=rs+(rc-rs)*q; z=zd(r); P=np.stack([r*np.cos(th),r*np.sin(th),z],-1); U=np.stack([np.broadcast_to(u/s*10+.5,r.shape),(R-r)*.95],-1); b.grid('vault',P,U,True)
-        cr=np.stack([rs*np.cos(th),rs*np.sin(th),Z0+a],-1)[1:-1]; b.tube('gold',cr,.13,8); f.band('gold',pr+[c,Z0],None,-.25,.05,w=.28); f.band('gird_gold',pr*[.94,.94]+[c,Z0],None,-.1,.05,w=.25)
+        cr=np.stack([rs*np.cos(th),rs*np.sin(th),Z0+a],-1)[1:-1]; b.tube('gold',cr,.13,8); f.band('gold',pr*.975+[c,Z0],pr*1.03+[c,Z0],-.25,.05); f.band('gird_gold',pr*.915+[c,Z0],pr*.98+[c,Z0],-.1,.05)
         for e in(-1,1):  # рёбра
             t=th[0]+e*.018; r=np.linspace(R-.05,rc,40); b.tube('gold',np.stack([r*np.cos(t),r*np.sin(t),zd(r)-.03],1),.075,6)
         # драпировка люнета
