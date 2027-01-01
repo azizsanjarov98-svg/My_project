@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Макет Qasr Al Watan</title>
+<meta name="claude:search" content="Интерактивный 3D-макет президентского дворца Qasr Al Watan в Абу-Даби. Модель можно вращать, пять мест открываются как панорамы 360°: площадь днём и ночью, Большой зал, зал саммитов и библиотека. Ниже галерея рендеров из Blender и таблица точности. Виртуальный тур, архитектурная визуализация.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f5,#0f1726);--ink:light-dark(#16243d,#eef1f6);--soft:light-dark(#51607a,#a9b6cc);--line:light-dark(#dcd5c7,#2a3854);--blue:#1f4f8f;--gold:#c8984a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}
+button{font:500 15px/1.2 "Golos Text",system-ui,sans-serif;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.view{position:relative;height:min(66vh,760px);min-height:430px;background:#16345f url(img/01_facade_day.jpg) center/cover;overflow:hidden;touch-action:none}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.view.on canvas{opacity:1}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0f2340e0;color:#fff;padding:14px 20px;border-radius:4px;width:min(280px,80%);font-size:15px}
+.load i{display:block;height:4px;background:#ffffff33;margin-top:10px}.load b{display:block;height:4px;width:0;background:var(--gold)}
+.view.on .load{display:none}
+.shots{position:absolute;right:max(16px,5vw);bottom:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.shots button{background:#0f2340d9;color:#fff;border:0;border-radius:4px;min-height:44px;padding:0 16px}.shots button:hover{background:var(--blue)}
+.hint{position:absolute;left:max(16px,5vw);top:16px;margin:0;color:#fff;background:#0f2340b3;padding:6px 12px;border-radius:4px;font-size:14px}
+.bar{background:var(--blue);color:#fff;padding:20px max(16px,5vw) 24px}
+.bar p{margin:6px 0 16px;max-width:64ch;color:#dfe8f5}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px;margin:0 -3px}
+.tabs button{flex:none;border:1px solid #ffffff66;background:none;border-radius:4px;min-height:48px;padding:0 18px}
+.tabs button:hover{background:#ffffff1f}.tabs button[aria-selected=true]{background:#fff;color:#16345f;border-color:#fff}
+.band{padding:clamp(36px,5vw,72px) max(16px,5vw)}.in{max-width:1240px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}
+.grid button{grid-column:span 2;padding:0;border:0;background:none;text-align:left}.grid button:nth-child(5n+1),.grid button:nth-child(5n+2){grid-column:span 3}
+.grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--line)}.grid span{display:block;padding:8px 0 10px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0 36px}
+.facts b{display:block;font:400 clamp(44px,7vw,84px)/1 Forum,Georgia,serif;color:light-dark(#1f4f8f,#9cc0ee)}.facts span{color:var(--soft)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 16px 12px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600}thead th{border:0;color:var(--soft);font-weight:500}
+a{color:light-dark(#1f4f8f,#9cc0ee)}
+dialog{border:0;padding:0;background:#0b1526;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh}dialog::backdrop{background:#0b1526}
+dialog img{width:100%;height:calc(100dvh - 68px);object-fit:contain;display:block}dialog div{display:flex;gap:8px;align-items:center;padding:12px 16px}dialog p{margin:0 auto 0 0}dialog button{min-height:44px;padding:0 16px;background:#ffffff1f;border:0;border-radius:4px;color:#fff}
+@media(max-width:700px){.grid button,.grid button:nth-child(n){grid-column:span 6}.facts{grid-template-columns:1fr}.view{height:66vh}.shots{left:16px;justify-content:flex-start;gap:6px}.shots button{padding:0 10px;font-size:14px}.hint{left:16px;right:16px;width:fit-content}
+table,tbody,tr,td,th{display:block}thead{display:none}tr{border-top:1px solid var(--line);padding:12px 0}td,th{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head><body>
+<main>
+<div class="view" id="view"><p class="hint" id="hint">Потяните, чтобы повернуть. Колесо или щипок приближает.</p><div class="load" id="load" role="status"><span id="ltext">Загружаю 3D-модель…</span><i><b id="lbar"></b></i></div><div class="shots" id="shots"></div></div>
+<section class="bar"><h1>Qasr Al Watan, Абу-Даби</h1><p id="about"></p><div class="tabs" id="tabs" role="tablist" aria-label="Место"></div></section>
+<section class="band"><div class="in"><h2>Рендеры из Blender</h2><div class="grid" id="grid"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Что в макете точно, а что восстановлено</h2>
+<div class="facts"><div><b>37 м</b><span>диаметр купола Большого зала, по данным дворца</span></div><div><b>60 м</b><span>высота до вершины купола, по данным дворца</span></div><div><b>350 000</b><span>кристаллов в настоящей люстре; в макете их около 17 000</span></div></div>
+<table><thead><tr><th>Часть</th><th>Откуда взято</th><th>Насколько точно</th></tr></thead><tbody>
+<tr><th>Главный фасад</th><td>Официальные фото днём и ночью, панорама площади</td><td>Пропорции портала, арки, куполов и павильонов сняты с фото</td></tr>
+<tr><th>Большой зал</th><td>Официальное фото и размеры с сайта дворца</td><td>Купол по размерам, стены и арки по фото, площадь зала оценена</td></tr>
+<tr><th>Зал саммитов</th><td>Официальное фото зала Spirit of Collaboration</td><td>Композиция по фото, размеры оценены; портрет и герб заменены орнаментом</td></tr>
+<tr><th>Библиотека</th><td>Официальное фото ротонды</td><td>Композиция по фото, размеры оценены</td></tr>
+<tr><th>Крылья, тыл, крыши, сад</th><td>Фото стройки 2013 года и общие виды</td><td>Реконструкция: чертежей и плана в открытом доступе нет</td></tr>
+<tr><th>Орнаменты</th><td>Построены геометрически, методом Ханкина</td><td>Близки по стилю, но не копируют подлинный рисунок</td></tr></tbody></table>
+<p>Источники: <a href="https://www.qasralwatan.ae/en/explore-the-palace/the-great-hall">Большой зал</a> и <a href="https://www.qasralwatan.ae/en/explore-the-palace/spirit-of-collaboration">Spirit of Collaboration</a> на сайте дворца, <a href="https://commons.wikimedia.org/wiki/Category:UAE_Presidential_Palace">фотографии Wikimedia Commons</a>.</p></div></section>
+</main>
+<dialog id="dlg" aria-label="Просмотр рендера"><img id="big" alt=""><div><p id="cap"></p><button id="prev">Назад</button><button id="next">Дальше</button><button id="close">Закрыть</button></div></dialog>
+<script type="module">
+import * as THREE from 'three'; import {OrbitControls} from './lib/OrbitControls.js'; import {GLTFLoader} from './lib/GLTFLoader.js'; import {MeshoptDecoder} from './lib/meshopt_decoder.module.js';
+{
+const MODEL_BYTES=15655296, PANO_BYTES={day: 624497, night: 527563, hall: 1961613, collab: 2357585, library: 1355158};
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PL=[
+ {id:'model',n:'3D-модель',t:'Дворец целиком: площадь, портал, купола, крылья и галереи. Осмотрите его с любой стороны.'},
+ {id:'day',n:'Площадь днём',t:'Вы стоите на мозаичной площади перед главным порталом, низкое солнце за спиной.'},
+ {id:'night',n:'Площадь ночью',t:'Та же площадь с архитектурной подсветкой фасада и куполов.'},
+ {id:'hall',n:'Большой зал',t:'Центр зала под куполом диаметром 37 метров. Посмотрите вверх и под ноги.'},
+ {id:'collab',n:'Зал саммитов',t:'Круглый зал Spirit of Collaboration, здесь заседают Федеральный совет и лидеры стран Залива. Над центром висит хрустальная люстра.'},
+ {id:'library',n:'Библиотека',t:'Ротонда с изогнутыми стеллажами высотой больше 11 метров.'}];
+const SH=[['Фасад',[0,14,118],[0,17,-10]],['С воздуха',[-165,110,225],[0,8,-5]],['Портал',[-20,4,38],[2,13,-4]],['Купола',[62,64,42],[0,36,-50]]];
+const G=[['01_facade_day','Главный фасад днём'],['02_facade_night','Главный фасад ночью'],['05_great_hall','Большой зал'],['08_spirit_of_collaboration','Зал Spirit of Collaboration'],['10_library','Библиотека'],['03_palace_perspective','Портал и левое крыло'],['04_aerial','Дворец с высоты'],['06_great_hall_dome','Купол Большого зала изнутри'],['09_chandelier','Люстра и свод зала саммитов'],['07_great_hall_detail','Мозаика и арки Большого зала'],['11_arcade','Галерея вдоль фасада'],['12_aerial_2','Площадь и город на горизонте']];
+$('grid').innerHTML=G.map(([f,c],i)=>`<button data-i="${i}"><img src="img/${f}.jpg" alt="${c}" loading="${i<2?'eager':'lazy'}"><span>${c}</span></button>`).join('');
+let gi=0; const show=i=>{gi=(i+G.length)%G.length;$('big').src=`img/${G[gi][0]}.jpg`;$('big').alt=$('cap').textContent=G[gi][1]};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);$('dlg').showModal()}};$('prev').onclick=()=>show(gi-1);$('next').onclick=()=>show(gi+1);$('close').onclick=()=>$('dlg').close();
+$('dlg').onkeydown=e=>{if(e.key=='ArrowLeft')show(gi-1);if(e.key=='ArrowRight')show(gi+1)};
+$('tabs').innerHTML=PL.map(p=>`<button role="tab" id="tab-${p.id}" data-id="${p.id}">${p.n}</button>`).join('');$('shots').innerHTML=SH.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('');
+const V=$('view'); let R;
+try{R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('ltext').textContent='Браузер не поддерживает 3D. Рендеры ниже доступны.'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1.35;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;V.prepend(R.domElement);
+const cam=new THREE.PerspectiveCamera(42,1,2,6000),oc=new OrbitControls(cam,R.domElement);oc.enableDamping=!still;oc.maxPolarAngle=1.545;oc.minDistance=12;oc.maxDistance=520;oc.zoomSpeed=.7;
+const S3=new THREE.Scene(),sky=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.ShaderMaterial({side:1,depthWrite:false,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=clamp(normalize(p).y,0.,1.);gl_FragColor=vec4(mix(vec3(.86,.89,.91),vec3(.22,.45,.74),pow(h,.55)),1.);}'}));
+S3.add(sky);S3.fog=new THREE.Fog(0xccdcea,500,3600);
+const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.SphereGeometry(50,24,16),sky.material.clone()));const fl=new THREE.Mesh(new THREE.CircleGeometry(49,24),new THREE.MeshBasicMaterial({color:0xb9a78c}));fl.rotation.x=-Math.PI/2;fl.position.y=-4;env.add(fl);S3.environment=new THREE.PMREMGenerator(R).fromScene(env).texture;S3.environmentIntensity=.62;
+const sun=new THREE.DirectionalLight(0xffdcae,5.2);sun.position.set(-190,135,210);sun.target.position.set(0,0,10);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-210,right:210,top:210,bottom:-210,near:10,far:800});sun.shadow.bias=-.0004;sun.shadow.normalBias=.25;S3.add(sun,sun.target);
+// панорамы
+const P3=new THREE.Scene(),pm=new THREE.Mesh(new THREE.SphereGeometry(100,96,64),new THREE.MeshBasicMaterial({side:1,toneMapped:false}));pm.scale.x=-1;pm.rotation.y=-Math.PI/2;P3.add(pm);const pc=new THREE.PerspectiveCamera(75,1,.1,300);let yaw=0,pit=.1,vy=0,drag=null;const tex={};
+let cur='',dirty=3,model=null;const isM=()=>cur=='model';
+const prog=(k,t)=>{$('ltext').textContent=t;$('lbar').style.width=(k*100)+'%'};
+async function bytes(u,total,t){const r=await fetch(u);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;prog(Math.min(n/total,1),`${t} ${(n/1048576).toFixed(1)} МБ`)}return new Blob(a)}
+async function loadModel(){const b=await bytes('model/palace.glb',MODEL_BYTES,'Загружаю 3D-модель…');prog(1,'Собираю сцену…');const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);const g=await L.parseAsync(await b.arrayBuffer(),'');
+ g.scene.traverse(o=>{if(!o.isMesh)return;const m=o.material,n=m.name||'';o.castShadow=!/plaza|paving|water|sand|grass|asphalt/.test(n);o.receiveShadow=true;if(m.map){m.map.anisotropy=8}if(/gold/.test(n)){m.roughness=.3;m.metalness=.9}if(/dome/.test(n)){m.metalness=.15;m.roughness=.3}if(/plaza/.test(n)){m.roughness=.38}if(/glass/.test(n)){m.metalness=.4;m.roughness=.08;m.color.set(0x1b2a33)}if(/water|pool/.test(n)){m.roughness=.06;m.metalness=.3}if(/warm/.test(n)){m.emissiveIntensity=.5}if(/frond|leaf/.test(n))m.side=2;if(n=='grass')m.color.setRGB(.55,.95,.6)});
+ S3.add(g.scene);model=g.scene;R.shadowMap.needsUpdate=true}
+async function loadPano(id){const b=await bytes(`pano/${id}.jpg`,PANO_BYTES[id],'Загружаю панораму…'),u=URL.createObjectURL(b),t=await new THREE.TextureLoader().loadAsync(u);URL.revokeObjectURL(u);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;tex[id]=t}
+let fly=null;function go(i,now){const[,p,t]=SH[i];const k=Math.max(1,Math.min(2.1,1.5/cam.aspect)),T=new THREE.Vector3(...t),Q=new THREE.Vector3(...p).sub(T).multiplyScalar(k).add(T);Q.y=Math.max(Q.y,2);if(!i&&k>1.15)Q.set(0,70,210);if(now||still){cam.position.copy(Q);oc.target.copy(T);oc.update();dirty=3}else fly={a:cam.position.clone(),b:Q,c:oc.target.clone(),d:T,t:performance.now()}}
+async function open(id){if(!PL.some(p=>p.id==id))id='model';if(id==cur)return;cur=id;const p=PL.find(p=>p.id==id);$('about').textContent=p.t;for(const b of $('tabs').children){b.setAttribute('aria-selected',b.dataset.id==id);b.tabIndex=b.dataset.id==id?0:-1}$('shots').style.display=id=='model'?'':'none';oc.enabled=id=='model';V.classList.remove('on');V.style.backgroundImage=`url(img/${{model:'01_facade_day',day:'01_facade_day',night:'02_facade_night',hall:'05_great_hall',collab:'08_spirit_of_collaboration',library:'10_library'}[id]}.jpg)`;prog(0,'Загружаю…');
+ try{if(id=='model'){if(!model)await loadModel()}else if(!tex[id])await loadPano(id)}catch(e){console.error(e);if(cur==id)$('ltext').textContent=id=='model'?'3D-модель не загрузилась. Панорамы и рендеры ниже работают.':'Не удалось загрузить. Выберите место ещё раз.';if(cur==id)cur='';return}
+ if(cur!=id)return;if(id!='model'){pm.material.map=tex[id];pm.material.needsUpdate=true;yaw=0;pit={hall:.18,collab:.12,library:.12}[id]??.13;vy=still?0:.00035;pc.fov=pc.aspect<1?88:72;pc.updateProjectionMatrix()}V.classList.add('on');dirty=3}
+const size=()=>{const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h,false);for(const c of[cam,pc]){c.aspect=w/h;c.updateProjectionMatrix()}dirty=3};const ro=new ResizeObserver(size);ro.observe(V);size();go(0,true);
+const el=R.domElement,pts=new Map();let pd=0;
+el.addEventListener('pointerdown',e=>{if(isM())return;el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);vy=0});
+el.addEventListener('pointermove',e=>{if(isM()||!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),k=pc.fov/V.clientHeight*Math.PI/180;if(pts.size==1){yaw+=(e.clientX-o[0])*k;pit=Math.max(-1.5,Math.min(1.5,pit+(e.clientY-o[1])*k))}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(pd/d);pd=d}dirty=2});
+for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{pts.delete(e.pointerId);pd=0});
+const zoom=k=>{pc.fov=Math.max(28,Math.min(95,pc.fov*k));pc.updateProjectionMatrix();dirty=2};
+el.addEventListener('wheel',e=>{if(isM())return;e.preventDefault();zoom(Math.exp(e.deltaY*.0008))},{passive:false});
+V.tabIndex=0;V.setAttribute('aria-label','3D-просмотр, стрелки поворачивают вид');V.addEventListener('keydown',e=>{const d={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.07],ArrowDown:[0,-.07]}[e.key];if(!d)return;e.preventDefault();vy=0;if(isM()){const o=new THREE.Spherical().setFromVector3(cam.position.clone().sub(oc.target));o.theta+=d[0];o.phi=Math.max(.15,Math.min(1.54,o.phi-d[1]));cam.position.setFromSpherical(o).add(oc.target)}else{yaw+=d[0];pit=Math.max(-1.5,Math.min(1.5,pit+d[1]))}dirty=2});
+oc.addEventListener('start',()=>fly=null);oc.addEventListener('change',()=>dirty=2);
+$('shots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.id);open(b.dataset.id)}};
+$('tabs').onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s)return;const k=[...$('tabs').children],b=k[(k.indexOf(document.activeElement)+s+k.length)%k.length];b.focus();b.click()};
+addEventListener('hashchange',()=>open(location.hash.slice(1)||'model'));
+let seen=true;const io=new IntersectionObserver(a=>seen=a[0].isIntersecting);io.observe(V);
+R.setAnimationLoop(n=>{if(!seen||!V.classList.contains('on'))return;if(isM()){if(fly){const k=Math.min((n-fly.t)/1600,1),q=k*k*(3-2*k);cam.position.lerpVectors(fly.a,fly.b,q);oc.target.lerpVectors(fly.c,fly.d,q);if(k==1)fly=null;dirty=2}oc.update();if(cam.position.y<1.2)cam.position.y=1.2;if(dirty-->0)R.render(S3,cam)}else{if(vy){yaw+=vy;dirty=2}if(dirty-->0){pc.rotation.set(pit,yaw,0,'YXZ');R.render(P3,pc)}}});
+open(location.hash.slice(1)||'model');
+}}
+</script></body></html>
