@@ -26,7 +26,7 @@ def hall(b):
     f.wall('marble_white',2.8,C-2.8,0,11.9,ops); f.wall('marble_white',-2.8,2.8,9.6,11.9); 
     o=Op(0,5.6,0,9.6,0,'rect',1.5,None,'marble_white'); f.reveal(o,'marble_white',0)
     for k in range(4):
-        c=k*q; f.rect('hex_lib',c-2.75,c+2.75,9.9,14.2,-.06,rep=(5,2)); f.box('marble_white',c-3.1,c-2.7,0,14.2,-.22,0); f.box('marble_white',c+2.7,c+3.1,0,14.2,-.22,0); f.box('plaster',c-2.8,c+2.8,9.5,9.9,-.18,0); f.box('bronze',c-1.9,c+1.9,11.35,11.42,-.08,0)
+        c=k*q; f.rect('hex_lib',c-2.75,c+2.75,9.9,14.2,-.06,rep=(5,2)); f.box('marble_white',c-3.1,c-2.7,0,14.2,-.22,0); f.box('marble_white',c+2.7,c+3.1,0,14.2,-.22,0); f.box('plaster',c-2.8,c+2.8,9.5,9.9,-.18,0)
         # ограждение галереи
         for z in(14.5,14.62,15.5): f.box('frame',c-2.0,c+2.0,z,z+.05,.05,.10)
         for u in np.linspace(c-2,c+2,25): f.box('frame',u-.018,u+.018,14.5,15.5,.06,.09)
@@ -35,7 +35,7 @@ def hall(b):
     n=16; s=C/n; A=[Op(i*s,3.3 if i%4==0 else 2.5,14.5,17.4,2.5 if i%4==0 else 2.0,'pointed',.7,None,'plaster') for i in range(n)]
     f.wall('plaster',-s/2,C-s/2,14.2,22.2,A)
     for i,o in enumerate(A):
-        f.band('stone_p',None,op=o,w=.32,d0=-.12); u=(i+.5)*s
+        f.band('stone_p',None,op=o,w=.32,d0=-.12,legs=14.5); u=(i+.5)*s
         f.box('sand_col',u-.34,u+.34,14.5,21.4,-.25,0) if i%4 in(0,3) else f.box('marble_white',u-.34,u+.34,14.5,21.4,-.25,0)
     for z,h,e in((21.4,.25,.3),(21.65,.3,.45),(21.95,.3,.65)): f.box('plaster',0,C,z,z+h,-e,0)
     f.box('cove',0,C,22.27,22.31,-.5,-.2)
@@ -52,17 +52,17 @@ def hall(b):
         dd=np.stack([1.4*np.cos(th),6.6+1.4*np.sin(th)],1); g.grid('carved_arab',np.stack([fr.m(dd[:,0],dd[:,1],-.05),fr.m(dd[:,0]*0,dd[:,1]*0+6.6,-.05)]),np.stack([dd*1.6,dd*0+[0,10.56]]),False)
         fr.rect('hex_lib',-w,-1.4,1.0,2.3,-.03,rep=(3,1)); fr.rect('hex_lib',1.4,w,1.0,2.3,-.03,rep=(3,1)); fr.box('marble_beige',-w,-1.35,0,.9,-.06,0); fr.box('marble_beige',1.35,w,0,.9,-.06,0)
         for s in(-1,1): fr.panel('arab_cream','gold',s*2.5-.28,s*2.5+.28,2.9,3.6,.06,.04,0,.6)
-        for s in(-1,1): g.box('marble_white',(min(s*2.79,s*3.8),R+1.35,0),(max(s*2.79,s*3.8),R+1.62,10.3))
-        g.box('marble_white',(-3.8,R+1.35,9.6),(3.8,R+1.62,10.4))
+        for s in(-1,1): g.box('marble_white',(min(s*2.79,s*3.8),R+.95,0),(max(s*2.79,s*3.8),R+1.62,10.3))
+        g.box('marble_white',(-3.8,R+.95,9.59),(3.8,R+1.62,10.4))
         for s in(-1,1):
             h=Fr(g,(s*w,(y0+y1)/2),-PI/2*s); L=(y1-y0)/2+.2; h.wall('plaster',-L,L,0,10.2); h.rect('hex_lib',-L,L,1.0,2.3,-.03,rep=(8,1)); h.box('marble_beige',-L,L,0,.9,-.06,0); h.box('marble_beige',-L,L,2.3,2.45,-.08,0); h.box('plaster',-L,L,9.1,9.4,-.5,0); h.box('coolglow',-L,L,9.42,9.46,-.45,-.15)
         g.box('plaster',(-w,y0-.5,10.2),(w,y1,10.4)); g.box('coolglow',(-w+1.6,y0+1.5,10.16),(w-1.6,y1-1.5,10.19)); b.merge(g,M)
 def desks(b):
     for k in range(4):
-        a=PI/2-k*PI/2; w=.66; ri,ro=4.1,5.15; K=dict(a0=a-w,a1=a+w); b.lathe('oak',[(ri,.74),(ri,.98),(ro,.98),(ro,.74),(ri,.74)],60,smooth=False,**K); K2=dict(a0=a-.24,a1=a+.24); b.lathe('black_top',[(ri-.012,.735),(ri-.012,.992),(ro+.012,.992),(ro+.012,.735)],30,smooth=False,**K2)
+        a=PI/2-k*PI/2; w=.66; ri,ro=4.1,5.15; K=dict(a0=a-w-.085,a1=a+w+.085); b.lathe('oak',[(ri,.74),(ri,.98),(ro,.98),(ro,.74),(ri,.74)],60,smooth=False,**K); K2=dict(a0=a-.24,a1=a+.24); b.lathe('black_top',[(ri-.012,.735),(ri-.012,.992),(ro+.012,.992),(ro+.012,.735)],30,smooth=False,**K2)
         for s in(-1,1):
-            K=dict(a0=a+s*w-.085,a1=a+s*w+.085); b.lathe('oak',[(ri,0),(ri,.98),(ro,.98),(ro,0)],8,smooth=False,**K)
-            for e in(-.085,.085): q=a+s*w+e; b.add('oak',[[(ri*math.cos(q),ri*math.sin(q),0),(ro*math.cos(q),ro*math.sin(q),0),(ro*math.cos(q),ro*math.sin(q),.98),(ri*math.cos(q),ri*math.sin(q),.98)]])
+            K=dict(a0=a+s*w-.085,a1=a+s*w+.085); b.lathe('oak',[(ri,0),(ri,.74),(ro,.74),(ro,0)],8,smooth=False,**K)
+            for e in(-.085,.085): q=a+s*w+e; h=.98 if e*s>0 else .74; b.add('oak',[[(ri*math.cos(q),ri*math.sin(q),0),(ro*math.cos(q),ro*math.sin(q),0),(ro*math.cos(q),ro*math.sin(q),h),(ri*math.cos(q),ri*math.sin(q),h)]])
 def extra(M):
     mk=MT.mk; M['oak']=mk('oak',tex='wood',scale=(1.4,1.4),rough=.35,coat=.2,tint=(.98,.96,.90)); M['led']=mk('led',color=(1,.85,.65),emit=9,ecol=(1,.80,.55)); M['hex_lib']=mk('hex_lib',tex='hex_beige',scale=(1,1),rough=.5,bump=.5,tint=(.97,.90,.84)); M['dome_lib']=mk('dome_lib',tex='gird_dome',scale=(1,1),rough=.45,metal='map',bump=.8); M['sand_col']=mk('sand_col',tex='marble_beige',scale=(3,3),rough=.25); M['black_top']=mk('black_top',color=(.012,.012,.014),rough=.18,coat=.4)
     for i,c in enumerate([(.30,.025,.02),(.02,.05,.17),(.42,.38,.30),(.05,.11,.06),(.16,.08,.035),(.55,.50,.42),(.03,.03,.035),(.38,.24,.09)]): M[f'book{i}']=mk(f'book{i}',color=c,rough=.55)
