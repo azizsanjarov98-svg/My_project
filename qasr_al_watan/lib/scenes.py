@@ -8,7 +8,7 @@ CAMS={ # имя: (позиция, цель, фокус мм, сдвиг y)
 }
 def camera(sc,name):
     for n,(p,t,f,sh) in CAMS[sc].items():
-        c=bpy.data.cameras.new(n); c.lens=f; c.shift_y=sh; c.clip_end=200000; c.clip_start=.05; o=bpy.data.objects.new('Камера_'+n,c); o.location=p; o.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler(); bpy.context.scene.collection.objects.link(o)
+        c=bpy.data.cameras.new(n); c.lens=f; c.shift_y=sh; c.clip_end=2000000; c.clip_start=.05; o=bpy.data.objects.new('Камера_'+n,c); o.location=p; o.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler(); bpy.context.scene.collection.objects.link(o)
         if n==name: bpy.context.scene.camera=o
 def light(k,name,loc,e,col=(1,.8,.55),size=.3,rot=None,sy=None,spot=None):
     l=bpy.data.lights.new(name,k); l.energy=e; l.color=col
@@ -29,7 +29,7 @@ def world(day=True,strength=1,elev=17,rot=0,flat=None):
         tc=n.new('ShaderNodeTexCoord'); sp=n.new('ShaderNodeSeparateXYZ'); r=n.new('ShaderNodeValToRGB'); L=w.node_tree.links; L.new(tc.outputs['Generated'],sp.inputs[0]); L.new(sp.outputs[2],r.inputs[0]); L.new(r.outputs[0],bg.inputs[0]); e=r.color_ramp.elements; e[0].position=.0; e[0].color=(.075,.065,.17,1); e[1].position=.55; e[1].color=(.006,.007,.05,1); q=e.new(.16); q.color=(.022,.020,.11,1); bg.inputs[1].default_value=strength
 PANO=dict(day=('ext',(0,-46,2.0)),night=('ext',(0,-36,2.0)),hall=('hall',(0,-3,2.1)),collab=('collab',(0,-7.2,2.0)),library=('library',(0,-1.2,1.8)))
 def pano(name):
-    c=bpy.data.cameras.new('pano'); c.type='PANO'; c.clip_end=200000
+    c=bpy.data.cameras.new('pano'); c.type='PANO'; c.clip_end=2000000
     try: c.panorama_type='EQUIRECTANGULAR'
     except AttributeError: c.cycles.panorama_type='EQUIRECTANGULAR'
     o=bpy.data.objects.new('Панорама',c); o.location=PANO[name][1]; o.rotation_euler=(math.pi/2,0,0); bpy.context.scene.collection.objects.link(o); bpy.context.scene.camera=o

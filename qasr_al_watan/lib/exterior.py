@@ -142,6 +142,7 @@ def building(b):
         block(b,*X(60,74),17.5,40,23.5,[arch(12,2.6,2),rect(18,2.6,2)],'frl',z=10)
         # выдвинутое вперёд крыло
         block(b,*X(91,118),-22,58,19.5,[arch(12,3,2),sq(16.6,4.2)],'frlb'); 
+        b.box('stone_p',(X(90.9,92.1)[0],-20,20.0),(X(90.9,92.1)[1],58.05,21.02))   # общий парапет на стыке крыльев
         if s>0: arcade(b,(85,14),-PI/2,34,7,10.6,5.7)
         else: arcade(b,(-85,-20),PI/2,34,7,10.6,5.7)
         block(b,*X(88,121),-34,-20,23.5,[arch(12,3,2),rect(18,3,2)],'frlb'); dome(b,s*104.5,-27,24,5.6,4.9,'dome_s',8,80,.7,drum=1)
@@ -180,10 +181,16 @@ def skyline(b):
         a=math.radians(r.uniform(28,150) if i%2 else r.uniform(30,60)); d=r.uniform(1700,2900); x,y=d*math.cos(a)*(1 if i%3 else -1),d*math.sin(a)*.9+200; w=r.uniform(22,42); h=r.uniform(90,330)*(1 if i%4 else 1.15); b.box('tower',(x-w/2,y-w/2,-1),(x+w/2,y+w/2,h)); 
         if i%3==0: b.box('tower',(x-w/3,y-w/3,h),(x+w/3,y+w/3,h+r.uniform(15,45)))
     b.box('sand',(-5000,1500,-1.38),(5000,5000,-.8))
+def windows(m):
+    """сетка этажей и простенков на башнях заднего плана"""
+    n=m.node_tree.nodes; L=m.node_tree.links; N=lambda k:n.new('ShaderNode'+k); g=N('NewGeometry'); s=N('SeparateXYZ'); ad=N('Math'); c=N('CombineXYZ'); k=N('TexBrick')
+    L.new(g.outputs['Position'],s.inputs[0]); L.new(s.outputs[0],ad.inputs[0]); L.new(s.outputs[1],ad.inputs[1]); L.new(ad.outputs[0],c.inputs[0]); L.new(s.outputs[2],c.inputs[1]); L.new(c.outputs[0],k.inputs['Vector'])
+    k.offset=0; k.inputs['Scale'].default_value=1; k.inputs['Brick Width'].default_value=6.5; k.inputs['Row Height'].default_value=9; k.inputs['Mortar Size'].default_value=1.3; k.inputs['Mortar Smooth'].default_value=.2
+    k.inputs['Color1'].default_value=(.05,.11,.18,1); k.inputs['Color2'].default_value=(.12,.20,.28,1); k.inputs['Mortar'].default_value=(.62,.62,.60,1); L.new(k.outputs[0],n['Principled BSDF'].inputs['Base Color'])
 def extra(M):
     mk=MT.mk
     M['dome_s']=mk('dome_s',tex='dome',scale=(1,1),rough=.25,metal='map',bump=.4,dist=.03,coat=.3,tint=(.93,.95,1)); M['marble_ext']=mk('marble_ext',tex='marble_white',scale=(4.8,4.8),rough=.3); M['paving']=mk('paving',tex='ashlar',scale=(4.8,4.8),rough=.45,bump=.25,dist=.02,tint=(.70,.66,.60)); M['asphalt']=mk('asphalt',color=(.06,.06,.065),rough=.8,fine=(3,.3))
-    M['grass']=mk('grass',tex='grass',scale=(3,3),rough=.9,tint=(.42,.72,.30)); M['roof']=mk('roof',color=(.55,.51,.45),rough=.9,fine=(2,.2)); M['metal']=mk('metal',color=(.55,.56,.57),rough=.45,metal=.7); M['door']=mk('door',tex='star_brown',scale=(1,1),rough=.3,metal='map',bump=.7,tint=(.28,.2,.15)); M['door_back']=mk('door_back',color=(.03,.018,.01),rough=.3); M['lat_gold']=mk('lat_gold',tex='star_brown',scale=(1.2,1.2),rough=.3,metal='map',bump=.8,tint=(.45,.3,.2)); M['sand']=mk('sand',color=(.50,.40,.28),rough=.95,fine=(.5,.3)); M['soil']=mk('soil',color=(.05,.035,.02),rough=1); M['pool']=mk('pool',color=(.01,.10,.13),rough=.02,spec=.6,fine=(1.6,.10)); M['granite']=mk('granite',color=(.28,.26,.24),rough=.25,fine=(30,.1)); M['tower']=mk('tower',color=(.30,.38,.46),rough=.25,metal=.1)
+    M['grass']=mk('grass',tex='grass',scale=(3,3),rough=.9,tint=(.42,.72,.30)); M['roof']=mk('roof',color=(.55,.51,.45),rough=.9,fine=(2,.2)); M['metal']=mk('metal',color=(.55,.56,.57),rough=.45,metal=.7); M['door']=mk('door',tex='star_brown',scale=(1,1),rough=.3,metal='map',bump=.7,tint=(.28,.2,.15)); M['door_back']=mk('door_back',color=(.03,.018,.01),rough=.3); M['lat_gold']=mk('lat_gold',tex='star_brown',scale=(1.2,1.2),rough=.3,metal='map',bump=.8,tint=(.45,.3,.2)); M['sand']=mk('sand',color=(.50,.40,.28),rough=.95,fine=(.5,.3)); M['soil']=mk('soil',color=(.05,.035,.02),rough=1); M['pool']=mk('pool',color=(.01,.10,.13),rough=.02,spec=.6,fine=(1.6,.10)); M['granite']=mk('granite',color=(.28,.26,.24),rough=.25,fine=(30,.1)); M['tower']=mk('tower',color=(.30,.38,.46),rough=.25,metal=.1); windows(M['tower'])
     M['niche_lit']=mk('niche_lit',color=(.8,.68,.5),rough=.6); M['bark']=mk('bark',color=(.13,.085,.05),rough=.95,fine=(12,.6))
     for n,c,t in(('frond',(.10,.17,.045),.25),('leaf',(.045,.12,.02),.25),('leaf_dark',(.012,.03,.008),0),('bloom',(.5,.02,.12),.2)):
         m=mk(n,color=c,rough=.5); M[n]=m
@@ -195,7 +202,7 @@ def haze(m,col=(.50,.60,.72),d0=350,d1=5200,mx=.80,e=.55):
     em=n.new('ShaderNodeEmission'); em.name='haze_em'; em.inputs[0].default_value=(*col,1); em.inputs[1].default_value=e; lp=n.new('ShaderNodeLightPath'); mu=n.new('ShaderNodeMath'); mu.operation='MULTIPLY'; x=n.new('ShaderNodeMixShader'); L.new(c.outputs['View Distance'],r.inputs[0]); L.new(r.outputs[0],mu.inputs[0]); L.new(lp.outputs['Is Camera Ray'],mu.inputs[1]); L.new(mu.outputs[0],x.inputs[0]); L.new(s,x.inputs[1]); L.new(em.outputs[0],x.inputs[2]); L.new(x.outputs[0],o.inputs[0])
 def build(M,lite=False):
     extra(M); [haze(M[k]) for k in('tower','sand','water','grass','frond','leaf')]; sc=bpy.context.scene; C=lambda n:(lambda c:(sc.collection.children.link(c),c)[1])(bpy.data.collections.new(n)); ar,ld,pl=C('Дворец'),C('Площадь и ландшафт'),C('Растения')
-    b=B(); portal(b); kiosk(b,0,-9.5,8.4,9.6,3.3); b.obj('Портал',M,ar); b=B(); building(b); b.obj('Корпуса дворца',M,ar); b=B(); gate(b); b.obj('Ворота',M,ar); b=B(); ground(b); b.obj('Земля',M,ld); b=B(); plaza(b); b.obj('Площадь',M,ld); b=B(); w=2600 if lite else 60000; b.box('water',(-w,-w,-3),(w,w,-1.4)); b.obj('Море',M,ld); b=B(); skyline(b); lite or b.obj('Город',M,ld)
+    b=B(); portal(b); kiosk(b,0,-9.5,8.4,9.6,3.3); b.obj('Портал',M,ar); b=B(); building(b); b.obj('Корпуса дворца',M,ar); b=B(); gate(b); b.obj('Ворота',M,ar); b=B(); ground(b); b.obj('Земля',M,ld); b=B(); plaza(b); b.obj('Площадь',M,ld); b=B(); w=2600 if lite else 500000; b.box('water',(-w,-w,-3),(w,w,-1.4)); b.obj('Море',M,ld); b=B(); skyline(b); lite or b.obj('Город',M,ld)
     b=B(); lamp(b); L=b.obj('Фонарь',M,ld); L.location=(-31,-9,0); b=B(); bollard(b); Bo=b.obj('Тумба',M,ld); Bo.location=(-34,-20,0)
     for s in(-1,1):
         for y in(-9,-40,-70,-100,-130):
@@ -215,7 +222,9 @@ def build(M,lite=False):
             for x in(128,140,154,170): pa(s*x,y)
         for x in range(20,100,10): pa(s*x,-172); pa(s*x,-186); pa(s*(x+5),-203)
         for x in range(108,180,7):
-            for y in range(-210,-30,18): inst(Tr,T(s*(x+2),y+5,-.1,r.uniform(0,6),r.uniform(.8,1.3)),pl)
+            for y in range(-210,-30,18):
+                m=T(s*(x+2),y+5,-.1,r.uniform(0,6),r.uniform(.8,1.3))
+                if not(117.5<x+2<138.5 and min(abs(y+5+60),abs(y+5+110))<17.5): inst(Tr,m,pl)   # не сажать в бассейны
         for x in range(18,104,5): inst(He,T(s*x,-165.5,0),pl)
         for x in range(46,84,10): inst(He,T(s*x,10.5,0),pl); inst(Tr,T(s*(x+5),10.2,0,0,.7),pl)
     for _ in range(420 if lite else 2600):
