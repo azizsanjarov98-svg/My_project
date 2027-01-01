@@ -152,7 +152,7 @@ class Fr:
     def bk_glass(s,o,d):
         s.face('glass_dark',o,d); t=.05; f='frame'; w=o.w; z1=o.zs+(o.h if o.kind!='rect' else 0)
         for u in np.linspace(-w/2,w/2,max(3,int(round(w/.85))+1)): zt=np.interp(o.u+u,o.p[:,0]+np.arange(len(o.p))*1e-9,o.p[:,1]); s.box(f,o.u+u-t,o.u+u+t,o.z0,zt,d-.1,d)
-        for z in np.r_[o.z0+t,np.linspace(o.z0,o.zs,max(2,int((o.zs-o.z0)/1.3)+1))[1:]]: s.box(f,o.u-w/2,o.u+w/2,z-t,z+t,d-.1,d)
+        for z in np.r_[o.z0+t,np.linspace(o.z0,o.zs,max(2,int((o.zs-o.z0)/1.3)+1))[1:]]: s.box(f,o.u-w/2,o.u+w/2,z-t,z+t,d-.085,d)
         if o.h: 
             for k in(.5,): pr=(o.p-[o.u,o.zs])*k+[o.u,o.zs]; s.band(f,pr,pr*1+0,d-.1,d,w=.07)
     def bk_glassblue(s,o,d): s.face('glass_blue',o,d); s.band('gold',o.p,None,d-.08,d,w=-.07)
